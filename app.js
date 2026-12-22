@@ -6,7 +6,7 @@ const hargaDari = m => TOKO.harga === 'pdf' && m[3] ? m[3] : m[1];
 function kartu(m) {
   const [nama,, ada,, foto] = m;
   return `<article class="kartu${ada ? '' : ' habis'}">
-    <img src="assets/${foto ? 'boba-' + foto + '.jpg' : 'logo.png'}" class="${foto ? '' : 'polos'}" alt="${nama}" loading="lazy">
+    <img src="${foto ? 'boba-' + foto + '.jpg' : 'logo.png'}" class="${foto ? '' : 'polos'}" alt="${nama}" loading="lazy">
     <h3>${nama}</h3><p>${rp(hargaDari(m))}</p>
     ${ada && TOKO.buka
       ? `<a class="tombol" href="${wa('Halo MUINUM, saya mau pesan ' + nama)}">Pesan via WhatsApp</a>`
